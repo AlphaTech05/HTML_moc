@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="N satish kumar">
+    <title>HTML_CSS_EXPERT | ALPHA TECH SOURCES</title>
+    
+    <!-- Favicon / Icon -->
+    <link rel="icon" type="image/jpeg" href="https://image2url.com/r2/default/images/1773222174296-bddbf4fc-5f20-42ec-a1e8-3b733b4c940f.jpeg">
+
+    <style>
+        :root { 
+            --html-orange: #e34f26; 
+            --css-blue: #1572b6; 
+            --bg: #050505; 
+            --card: #121212;
+            --text: #ffffff;
+        }
+        
+        body { 
+            margin: 0; background: var(--bg); color: var(--text); 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex; flex-direction: column; min-height: 100vh;
+        }
+
+        /* Header */
+        header { 
+            height: 70px; display: flex; align-items: center; justify-content: space-between; 
+            padding: 0 40px; border-bottom: 3px solid var(--css-blue); background: #000;
+            position: sticky; top: 0; z-index: 100;
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .logo-img { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--html-orange); object-fit: cover; }
+
+        .timer { font-family: 'Courier New', monospace; color: #ff4b2b; font-size: 1.6rem; font-weight: bold; }
+
+        /* Main Stage */
+        .container { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+
+        .stage { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 95%; max-width: 1200px; margin-top: 10px; }
+
+        .box { 
+            background: var(--card); border: 1px solid #333; border-radius: 20px; 
+            height: 380px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            overflow: hidden; transition: 0.4s;
+        }
+
+        .active-box { border-color: var(--css-blue); box-shadow: 0 0 25px rgba(21, 114, 182, 0.2); }
+
+        video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); border-radius: 20px; }
+
+        /* AI Avatar */
+        .ai-avatar-container { position: relative; width: 160px; height: 160px; }
+        .ai-img { 
+            width: 100%; height: 100%; border-radius: 50%; object-fit: cover; 
+            border: 4px solid var(--html-orange); transition: 0.3s;
+        }
+
+        /* Talk Animation */
+        .talking { animation: ai-glow 1.5s infinite; filter: saturate(1.5); }
+        @keyframes ai-glow {
+            0% { transform: scale(1); box-shadow: 0 0 0px var(--html-orange); }
+            50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(227, 79, 38, 0.4); }
+            100% { transform: scale(1); box-shadow: 0 0 0px var(--html-orange); }
+        }
+
+        /* Transcription Area */
+        .transcript-wrap {
+            width: 90%; max-width: 1000px; margin-top: 25px; background: #000;
+            padding: 20px; border-radius: 12px; border-left: 6px solid var(--html-orange); 
+            min-height: 60px; font-size: 1.1rem;
+        }
+
+        .controls { margin-top: 20px; display: flex; gap: 15px; }
+        .btn {
+            padding: 12px 35px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer;
+            background: linear-gradient(to right, var(--html-orange), var(--css-blue)); color: white; font-size: 1rem; transition: 0.3s;
+            text-transform: uppercase;
+        }
+        .btn:hover { filter: brightness(1.2); transform: translateY(-2px); }
+
+        /* Footer */
+        footer {
+            text-align: center; padding: 20px; background: #000; border-top: 1px solid #222;
+            color: #888; font-size: 0.9rem; letter-spacing: 1px;
+        }
+
+        /* Performance Report */
+        #results-screen {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 2000; overflow-y: auto; padding: 40px 20px;
+        }
+        .report-card { max-width: 900px; margin: 0 auto; background: var(--card); padding: 30px; border-radius: 20px; border: 1px solid #333; }
+        .score-val { font-size: 3rem; text-align: center; color: var(--html-orange); font-weight: 900; margin-bottom: 30px; }
+        .q-item { margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #333; }
+        .ans-best { color: #00ff88; background: rgba(0, 255, 136, 0.05); padding: 12px; border-radius: 8px; margin-top: 10px; display: block; border-left: 4px solid #00ff88; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="https://image2url.com/r2/default/images/1773222174296-bddbf4fc-5f20-42ec-a1e8-3b733b4c940f.jpeg" class="logo-img" alt="Logo">
+        <div style="font-weight:900;">ALPHA TECH <span style="color:var(--html-orange)">SOURCES</span></div>
+    </div>
+    <div class="timer" id="timer">10:00</div>
+</header>
+
+<div class="container">
+    <div class="stage">
+        <div class="box active-box">
+            <div class="ai-avatar-container">
+                <img src="https://image2url.com/r2/default/images/1773222174296-bddbf4fc-5f20-42ec-a1e8-3b733b4c940f.jpeg" class="ai-img" id="ai-avatar">
+            </div>
+            <h3 id="ai-status" style="margin-top:15px; color: var(--css-blue);">DESIGN ENGINE READY</h3>
+        </div>
+        <div class="box">
+            <video id="user-vid" autoplay playsinline muted></video>
+        </div>
+    </div>
+
+    <div class="transcript-wrap" id="transcript">
+        HTML/CSS Technical Interview Module. Click "Initialize Interview" to start.
+    </div>
+
+    <div class="controls">
+        <button class="btn" id="init-btn" onclick="startInterview()">Initialize Interview</button>
+        <button class="btn" id="next-btn" onclick="nextStep()" style="display:none">Submit & Next</button>
+    </div>
+</div>
+
+<footer>
+    © 2026 ALPHA TECH SOURCES KADAPA | Designed by N satish kumar
+</footer>
+
+<!-- RESULTS SCREEN -->
+<div id="results-screen">
+    <div class="report-card">
+        <h1 style="text-align:center;">UI/UX Development Report</h1>
+        <div class="score-val" id="score-display">Evaluating Design Logic...</div>
+        <div id="report-body"></div>
+        <button class="btn" onclick="location.reload()" style="display:block; margin: 30px auto;">Retake Interview</button>
+    </div>
+</div>
+
+<script>
+    // --- 35 HTML & CSS QUESTIONS ---
+    const bank = [
+        { q: "What is the difference between a Block, Inline, and Inline-Block element?", best: "Block takes full width (e.g. div); Inline takes only necessary width (e.g. span) and cannot have margin-top/bottom; Inline-block is like inline but allows width/height/margins." },
+        { q: "Explain the CSS Box Model.", best: "It consists of Content, Padding, Border, and Margin. Padding is inside the border, Margin is outside the border." },
+        { q: "What is Semantic HTML and why is it important?", best: "Using tags like <header>, <footer>, and <article> to describe their meaning to both the browser and search engines (SEO/Accessibility)." },
+        { q: "What is CSS Specificity and how is it calculated?", best: "The rule used to determine which CSS rule applies. Inline styles (1000) > IDs (100) > Classes/Pseudo-classes (10) > Elements (1)." },
+        { q: "Explain the difference between 'display: none' and 'visibility: hidden'.", best: "display: none removes the element from the document flow (no space taken); visibility: hidden hides it but it still occupies space." },
+        { q: "What are Flexbox and its main properties?", best: "A one-dimensional layout model. Key properties: flex-direction, justify-content (main axis), align-items (cross axis)." },
+        { q: "Explain CSS Grid and how it differs from Flexbox.", best: "Grid is two-dimensional (rows AND columns). Flexbox is one-dimensional (row OR column)." },
+        { q: "What is a CSS Preprocessor like SASS?", best: "A tool that extends CSS with variables, nested rules, and mixins, which then compiles back into standard CSS." },
+        { q: "Explain Responsive Design and Media Queries.", best: "Creating layouts that adapt to different screen sizes using @media rules to apply CSS based on width/height." },
+        { q: "What is the difference between relative, absolute, fixed, and sticky positioning?", best: "Relative is relative to its normal position; Absolute is relative to its nearest positioned ancestor; Fixed is relative to the viewport; Sticky toggles between relative and fixed." },
+        { q: "What is the purpose of the 'alt' attribute in images?", best: "Provides alternative text for screen readers and displays if the image fails to load (Accessibility/SEO)." },
+        { q: "How do you center a div horizontally and vertically?", best: "Common methods: Flexbox (justify-content: center, align-items: center) or Grid (place-items: center)." },
+        { q: "What are CSS pseudo-classes and pseudo-elements?", best: "Pseudo-classes (:hover, :active) target an element's state. Pseudo-elements (::before, ::after) style a specific part of an element." },
+        { q: "Explain the difference between em, rem, and px units.", best: "px is fixed; em is relative to its parent font-size; rem is relative to the root (html) font-size." },
+        { q: "What is z-index and how does it work?", best: "Controls the stack order of elements. Only works on elements that have a position property (relative, absolute, etc.)." },
+        { q: "What is the purpose of the <head> section in HTML?", best: "Contains metadata, page title, links to CSS, and scripts that aren't displayed on the page." },
+        { q: "Explain CSS Variables (Custom Properties).", best: "Allows you to store values (like colors) once and reuse them throughout the stylesheet using the var(--name) syntax." },
+        { q: "What is the 'box-sizing: border-box' property?", best: "Includes padding and border in the element's total width and height, making layout sizing much easier." },
+        { q: "What are the new input types in HTML5?", best: "Examples include: color, date, email, number, range, search, and tel." },
+        { q: "What is the difference between an ID and a Class selector?", best: "An ID is unique to one element per page (#); a Class can be used on multiple elements (.)." },
+        { q: "Explain CSS Transitions vs Animations.", best: "Transitions animate changes between two states (e.g., hover). Animations use @keyframes to create complex sequences." },
+        { q: "What is the <iframe> tag used for?", best: "Used to embed another document (like a video or another webpage) inside the current HTML page." },
+        { q: "What are the common ways to optimize a website's loading speed (CSS related)?", best: "Minification, using external stylesheets, reducing the number of CSS files, and using modern formats like WebP for images." },
+        { q: "What is the purpose of the !important declaration?", best: "Used to override all previous styling rules for a specific property. It should be used very sparingly." },
+        { q: "Explain CSS Flex-grow, Flex-shrink, and Flex-basis.", best: "Basis sets initial size; Grow determines how much space to take; Shrink determines how much to contract if space is tight." },
+        { q: "What are Meta tags?", best: "Tags in the <head> that provide structured metadata about the page (e.g., description, keywords, viewport)." },
+        { q: "How do you make an image responsive?", best: "Set max-width: 100% and height: auto." },
+        { q: "What is the difference between a <section> and a <div>?", best: "Section is semantic (thematic grouping); Div is a generic container for styling only." },
+        { q: "Explain the 'calc()' function in CSS.", best: "Allows you to perform mathematical calculations (e.g., width: calc(100% - 20px)) to set property values." },
+        { q: "What is CSS Containment?", best: "A property that allows developers to limit the scope of the browser's styles, layout, and paint work for better performance." },
+        { q: "What is the difference between SVG and Canvas?", best: "SVG is vector-based (XML, scalable without loss); Canvas is pixel-based (JS API, better for high-performance games)." },
+        { q: "Explain the :root pseudo-class.", best: "Matches the root element of the document (usually <html>), commonly used to define global CSS variables." },
+        { q: "What are CSS Sprites?", best: "Combining multiple images into a single file to reduce the number of HTTP requests." },
+        { q: "How does the browser render a webpage (Critical Rendering Path)?", best: "DOM Construction -> CSSOM Construction -> Render Tree -> Layout -> Paint." }
+    ];
+
+    const intro = { q: "Welcome to ALPHA TECH SOURCES KADAPA. I am your Frontend interviewer. Please introduce yourself and highlight your experience with HTML5, CSS3, and responsive web design.", best: "Discuss your name, education, and specific UI projects. Mention your proficiency in layouts (Flex/Grid) and cross-browser compatibility." };
+
+    let sessionQs = [];
+    let currentIdx = 0;
+    let log = [];
+    let timeLeft = 600;
+    let timer;
+    let recognition;
+    let synth = window.speechSynthesis;
+    let femaleVoice = null;
+
+    // --- SETUP ---
+    function setVoice() {
+        const voices = synth.getVoices();
+        femaleVoice = voices.find(v => v.name.includes('Female') || v.name.includes('Google UK English Female') || v.name.includes('Zira') || v.name.includes('Samantha'));
+    }
+    if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = setVoice;
+
+    async function startInterview() {
+        const random9 = [...bank].sort(() => 0.5 - Math.random()).slice(0, 9);
+        sessionQs = [intro, ...random9];
+
+        document.getElementById('init-btn').style.display = 'none';
+        document.getElementById('next-btn').style.display = 'block';
+
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            document.getElementById('user-vid').srcObject = stream;
+        } catch(e) { console.warn("Camera restricted."); }
+
+        startTimer();
+        initRec();
+        ask();
+    }
+
+    function startTimer() {
+        timer = setInterval(() => {
+            timeLeft--;
+            let m = Math.floor(timeLeft / 60);
+            let s = timeLeft % 60;
+            document.getElementById('timer').innerText = `${m}:${s < 10 ? '0' : ''}${s}`;
+            if (timeLeft <= 0) finish();
+        }, 1000);
+    }
+
+    function ask() {
+        if (currentIdx >= sessionQs.length) { finish(); return; }
+        const text = sessionQs[currentIdx].q;
+        updateUI("AI", text);
+
+        const msg = new SpeechSynthesisUtterance(text);
+        if (femaleVoice) msg.voice = femaleVoice;
+        msg.pitch = 1.1;
+
+        msg.onstart = () => {
+            document.getElementById('ai-avatar').classList.add('talking');
+            document.getElementById('ai-status').innerText = "AI EVALUATING UI...";
+        };
+        msg.onend = () => {
+            document.getElementById('ai-avatar').classList.remove('talking');
+            document.getElementById('ai-status').innerText = "LISTENING...";
+            try { recognition.start(); } catch(e) {}
+        };
+        synth.speak(msg);
+    }
+
+    function initRec() {
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        recognition = new SpeechRec();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+
+        recognition.onresult = (e) => {
+            let str = "";
+            for (let i = e.resultIndex; i < e.results.length; i++) str += e.results[i][0].transcript;
+            document.getElementById('transcript').innerHTML = `<strong>YOU:</strong> ${str}`;
+            log[currentIdx] = { q: sessionQs[currentIdx].q, ans: str, best: sessionQs[currentIdx].best };
+        };
+    }
+
+    function nextStep() {
+        recognition.stop();
+        if(!log[currentIdx]) log[currentIdx] = { q: sessionQs[currentIdx].q, ans: "(No Response)", best: sessionQs[currentIdx].best };
+        currentIdx++;
+        setTimeout(ask, 600);
+    }
+
+    function updateUI(role, text) { document.getElementById('transcript').innerHTML = `<strong>${role}:</strong> ${text}`; }
+
+    function finish() {
+        clearInterval(timer);
+        synth.cancel();
+        document.getElementById('results-screen').style.display = 'block';
+        const body = document.getElementById('report-body');
+        let totalWords = 0;
+
+        log.forEach(item => {
+            totalWords += (item.ans || "").split(" ").length;
+            body.innerHTML += `
+                <div class="q-item">
+                    <strong style="color:var(--html-orange)">Requirement: ${item.q}</strong>
+                    <div style="margin: 8px 0; color: #888;"><em>Your Explanation:</em> ${item.ans}</div>
+                    <div class="ans-best"><strong>Correct Frontend Answer:</strong><br>${item.best}</div>
+                </div>
+            `;
+        });
+        let score = Math.min(Math.floor((totalWords / 200) * 100), 100);
+        document.getElementById('score-display').innerText = totalWords < 40 ? "Needs Better Explanation" : score + "% UI Proficiency";
+    }
+
+    setVoice();
+</script>
+</body>
+</html>
